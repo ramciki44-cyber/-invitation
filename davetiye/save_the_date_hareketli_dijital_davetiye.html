@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Save the Date | 17.04.2027</title>
+
+  <!-- WhatsApp & Sosyal Medya Link Önizleme Kartı (Open Graph) Etiketleri -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Save the Date | 17 Nisan 2027 - Başakşehir" />
+  <meta property="og:description" content="Mutluluğumuza ilk adımı atarken sizleri de aramızda görmekten mutluluk duyarız. Davetiyeyi açmak için dokunun." />
+  <meta property="og:image" content="davetiye.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Save the Date | 17 Nisan 2027" />
+  <meta name="twitter:description" content="Mutluluğumuza ilk adımı atarken sizleri de aramızda görmekten mutluluk duyarız." />
+  <meta name="twitter:image" content="davetiye.jpg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Hand-drawn crayon/marker & elegant serif/script fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper-bg: #f5f0e6;
+      --paper-dark: #eae2d3;
+      --crimson: #9e1b1b;
+      --crimson-light: #b82929;
+      --crimson-dark: #781111;
+      --ink-dark: #3b1c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: #e6dfd3;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(158, 27, 27, 0.06) 0%, transparent 50%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Kağıt Dokusu (SVG Noise Overlay) */
+    .paper-texture {
+      background-color: var(--paper-bg);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.065'/%3E%3C/svg%3E");
+    }
+
+    /* El Çizimi Font Sınıfları */
+    .font-crayon {
+      font-family: 'Patrick Hand', cursive;
+    }
+
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Zarf Sahnesi ve 3D Animasyonlar */
+    #envelope-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: radial-gradient(circle at center, #efe9dd 0%, #dcd3c2 100%);
+      transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s;
+    }
+
+    #envelope-stage.hidden-stage {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 4 / 3;
+      perspective: 1200px;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #f6f1e7;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+      border-radius: 14px;
+      box-shadow: 
+        0 20px 45px -10px rgba(60, 25, 25, 0.22),
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(158, 27, 27, 0.15);
+      overflow: hidden;
+    }
+
+    /* Zarf İçindeki Mini Kart Önizlemesi */
+    .envelope-card-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      background: #fbf8f1;
+      border: 2px dashed rgba(158, 27, 27, 0.35);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 1.25rem;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .envelope-wrapper.open .envelope-card-peek {
+      transform: translateY(-48%);
+    }
+
+    /* Zarf Yan ve Alt Kapakları */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #efe8da 49.5%, rgba(158,27,27,0.08) 50%, transparent 50.5%);
+      border-radius: 14px;
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #ebe3d3 49.5%, rgba(158,27,27,0.08) 50%, transparent 50.5%);
+      border-radius: 14px;
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56%;
+      background: linear-gradient(to top, #f3ece0, #f7f2e8);
+      clip-path: polygon(0 100%, 50% 12%, 100% 100%);
+      z-index: 4;
+      filter: drop-shadow(0 -3px 6px rgba(60, 25, 25, 0.08));
+    }
+
+    /* Zarf Üst Kapağı */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(to bottom, #ede5d5, #f6f1e7);
+      clip-path: polygon(0 0, 100% 0, 50% 92%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+      z-index: 5;
+      filter: drop-shadow(0 5px 8px rgba(60, 25, 25, 0.14));
+    }
+
+    .envelope-wrapper.open .envelope-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Kırmızı Balmumu Mühür */
+    .wax-seal {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #c42b2b, #9e1b1b 62%, #6e0f0f 100%);
+      box-shadow: 
+        0 8px 18px rgba(110, 15, 15, 0.45),
+        inset 0 2px 5px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 8px rgba(45, 5, 5, 0.6),
+        0 0 0 4px rgba(158, 27, 27, 0.22);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      animation: pulseSeal 2.4s infinite ease-in-out;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 225, 225, 0.35);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      transform: translate(-50%, -50%) scale(1.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    /* Ana Davetiye Kartı */
+    #invitation-container {
+      width: 100%;
+      max-width: 520px;
+      padding: 1rem;
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #invitation-container.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* El Çizimi Kırmızı Çerçeve Efekti */
+    .crayon-border-card {
+      position: relative;
+      border-radius: 18px;
+      box-shadow: 
+        0 24px 50px -12px rgba(72, 24, 24, 0.2),
+        0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Uçuşan Kalp Animasyonları */
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    @keyframes floatHeartReverse {
+      0%, 100% { transform: translateY(0px) rotate(5deg); }
+      50% { transform: translateY(-6px) rotate(-3deg); }
+    }
+
+    .heart-float-1 { animation: floatHeart 3.4s ease-in-out infinite; }
+    .heart-float-2 { animation: floatHeartReverse 4.1s ease-in-out infinite; }
+    .heart-float-3 { animation: floatHeart 3.8s ease-in-out 0.6s infinite; }
+
+    /* Konfeti / Uçuşan Kalp Parçacıkları */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 40;
+      animation: particleRise linear forwards;
+    }
+
+    @keyframes particleRise {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.6) rotate(0deg);
+      }
+      15% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-85vh) scale(1.1) rotate(25deg);
+      }
+    }
+
+    /* Geri Sayım Kutucukları */
+    .countdown-box {
+      background: rgba(255, 252, 247, 0.75);
+      border: 1.5px solid rgba(158, 27, 27, 0.25);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    /* Gelin & Damat Orta Çerçeve Kırpma ve Kağıt Doku Bütünleşmesi */
+    .couple-showcase-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #f6f1e7;
+      border: 2px solid rgba(158, 27, 27, 0.32);
+      box-shadow:
+        inset 0 0 22px rgba(245, 240, 230, 0.9),
+        0 6px 18px rgba(158, 27, 27, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .couple-showcase-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform: scale(1);
+      mix-blend-mode: multiply;
+      transition: transform 0.6s ease, opacity 0.4s ease;
+    }
+
+    .couple-showcase-frame:hover .couple-showcase-img {
+      transform: scale(1.03);
+    }
+
+    .couple-vignette-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 20px 10px #f5f0e6;
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body class="selection:bg-red-900 selection:text-white">
+
+  <!-- Üst Sağ Ses / Zarf Tekrarı Kontrolü -->
+  <div id="top-controls" class="fixed top-3 right-3 z-30 flex flex-wrap justify-end items-center gap-1.5 sm:gap-2 opacity-0 transition-opacity duration-700 pointer-events-none max-w-[95vw]">
+    <button id="replay-envelope-btn" type="button" title="Zarfı Tekrar Göster"
+      class="px-2.5 py-2 rounded-full bg-[#fbf8f1]/95 backdrop-blur-sm border border-[#9e1b1b]/25 text-[#9e1b1b] text-xs font-medium shadow-sm hover:bg-[#9e1b1b] hover:text-white transition flex items-center gap-1">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+      </svg>
+      <span>Zarf</span>
+    </button>
+    <button id="sound-toggle-btn" type="button" title="Müziği Aç/Kapat"
+      class="p-2 rounded-full bg-[#fbf8f1]/95 backdrop-blur-sm border border-[#9e1b1b]/25 text-[#9e1b1b] shadow-sm hover:bg-[#9e1b1b] hover:text-white transition">
+      <svg id="sound-icon-on" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <svg id="sound-icon-off" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Gizli MP4/MP3 Arka Plan Ses Oynatıcısı (Görüntü açılmaz, sadece sesi çalar) -->
+  <audio id="bg-music-player" src="muzik.mp4" loop preload="auto" playsinline></audio>
+
+  <!-- 1. AŞAMA: MÜHÜRLÜ ZARF AÇILIŞ EKRANI -->
+  <div id="envelope-stage">
+    <div class="text-center mb-6 space-y-1">
+      <p class="font-script text-3xl sm:text-4xl text-[#9e1b1b] tracking-wide">Size Özel Bir Davet Var</p>
+      <p class="text-xs sm:text-sm text-[#6b4444] font-medium">17 Nisan 2027 • Başakşehir</p>
+    </div>
+
+    <div id="envelope-trigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Davetiyeyi açmak için mühre dokunun">
+      <div class="envelope-body">
+        <!-- İçeriden süzülen kart -->
+        <div class="envelope-card-peek">
+          <span class="font-crayon text-xl text-[#9e1b1b] tracking-widest">SAVE THE DATE</span>
+          <span class="font-script text-lg text-[#781111] mt-0.5">17.04.2027</span>
+        </div>
+
+        <!-- Zarf cep katmanları -->
+        <div class="envelope-pocket"></div>
+        <div class="envelope-bottom-flap"></div>
+        <div class="envelope-top-flap"></div>
+
+        <!-- Kırmızı Balmumu Mühür -->
+        <div class="wax-seal">
+          <svg class="w-9 h-9 text-[#fce8e8] drop-shadow" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 24.5C14.5 24.5 7 19.8 7 14.2C7 11.4 9.2 9.5 11.8 9.5C13.4 9.5 14.8 10.3 15.5 11.5C16.2 10.3 17.6 9.5 19.2 9.5C21.8 9.5 24 11.4 24 14.2C24 19.8 16.5 24.5 16.5 24.5" />
+            <path d="M20.5 26.5C20.5 26.5 15 23 15 18.8C15 16.8 16.6 15.3 18.6 15.3C19.8 15.3 20.8 15.9 21.4 16.8C22 15.9 23 15.3 24.2 15.3C26.2 15.3 27.8 16.8 27.8 18.8C27.8 23 22.3 26.5 22.3 26.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-7 flex flex-col items-center gap-2">
+      <button id="open-btn-text" type="button"
+        class="px-5 py-2.5 rounded-full bg-[#9e1b1b] text-[#fbf8f1] text-sm font-medium shadow-md hover:bg-[#781111] active:scale-95 transition flex items-center gap-2">
+        <span>Davetiyeyi Açmak İçin Dokunun</span>
+        <svg class="w-4 h-4 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. AŞAMA: ANA DAVETİYE KARTI -->
+  <main id="invitation-container" class="my-auto py-6">
+    <div class="paper-texture crayon-border-card p-4 sm:p-6 overflow-hidden">
+      
+      <!-- SVG Pastel / El Çizimi Kırmızı Çerçeve -->
+      <svg class="absolute inset-2.5 w-[calc(100%-20px)] h-[calc(100%-20px)] pointer-events-none" viewBox="0 0 400 540" preserveAspectRatio="none">
+        <defs>
+          <filter id="crayon-roughen">
+            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+        <rect x="4" y="4" width="392" height="532" rx="12" fill="none" stroke="#9e1b1b" stroke-width="3.2" stroke-linecap="round" filter="url(#crayon-roughen)" opacity="0.88" />
+      </svg>
+
+      <!-- Kart İçeriği -->
+      <div class="relative z-10 flex flex-col items-center text-center px-2 py-3 sm:px-4">
+        
+        <!-- Başlık: SAVE the DATE (El Çizimi Vurgulu) -->
+        <div class="relative mt-1 mb-3 select-none">
+          <div class="flex items-center justify-center gap-2 sm:gap-3">
+            <!-- Sol ışın çizgileri -->
+            <svg class="w-7 h-9 text-[#9e1b1b]" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <path d="M26 10 L12 4" />
+              <path d="M24 20 L6 20" />
+              <path d="M26 30 L12 36" />
+            </svg>
+
+            <h1 class="font-crayon text-4xl sm:text-5xl font-bold text-[#9e1b1b] tracking-wider drop-shadow-[0_1px_0_rgba(158,27,27,0.15)]">
+              SAVE <span class="inline-block w-3"></span> DATE
+            </h1>
+
+            <!-- Sağ ışın çizgileri -->
+            <svg class="w-7 h-9 text-[#9e1b1b]" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <path d="M6 10 L20 4" />
+              <path d="M8 20 L26 20" />
+              <path d="M6 30 L20 36" />
+            </svg>
+          </div>
+          <span class="font-script text-3xl sm:text-4xl text-[#a62121] block -mt-3 sm:-mt-4 -rotate-6">
+            the
+          </span>
+        </div>
+
+        <!-- Orta İllüstrasyon Sahnesi (Uçuşan Kalpler & Romantik Çift Silüeti / Buket) -->
+        <div class="relative w-full max-w-[300px] sm:max-w-[320px] my-1 py-2 flex items-center justify-center">
+          <!-- Uçuşan El Çizimi Kalpler -->
+          <svg class="w-6 h-6 text-[#9e1b1b] absolute top-2 left-6 heart-float-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 27C16 27 4 19.5 4 11.5C4 7.8 6.9 5 10.5 5C12.7 5 14.7 6.1 16 7.8C17.3 6.1 19.3 5 21.5 5C25.1 5 28 7.8 28 11.5C28 19.5 16 27 16 27Z"/>
+          </svg>
+
+          <svg class="w-5 h-5 text-[#9e1b1b] absolute top-0 left-1/2 -translate-x-4 heart-float-2" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 27C16 27 4 19.5 4 11.5C4 7.8 6.9 5 10.5 5C12.7 5 14.7 6.1 16 7.8C17.3 6.1 19.3 5 21.5 5C25.1 5 28 7.8 28 11.5C28 19.5 16 27 16 27Z"/>
+          </svg>
+
+          <svg class="w-6 h-6 text-[#9e1b1b] absolute bottom-6 left-2 heart-float-3" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 27C16 27 4 19.5 4 11.5C4 7.8 6.9 5 10.5 5C12.7 5 14.7 6.1 16 7.8C17.3 6.1 19.3 5 21.5 5C25.1 5 28 7.8 28 11.5C28 19.5 16 27 16 27Z"/>
+          </svg>
+
+          <svg class="w-6 h-6 text-[#9e1b1b] absolute bottom-8 right-3 heart-float-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 27C16 27 4 19.5 4 11.5C4 7.8 6.9 5 10.5 5C12.7 5 14.7 6.1 16 7.8C17.3 6.1 19.3 5 21.5 5C25.1 5 28 7.8 28 11.5C28 19.5 16 27 16 27Z"/>
+          </svg>
+
+          <!-- Sadece Çiçek Buketinin Yerini Alan Gelin & Damat İllüstrasyon Çerçevesi -->
+          <div class="relative w-full">
+            <div class="couple-showcase-frame group">
+              <!-- Varsayılan olarak aynı klasördeki davetiye.jpg dosyasını yükler ve figürleri ortalar -->
+              <img id="couple-photo-img" src="davetiye.jpg" alt="Gelin ve Damat İllüstrasyonu" class="couple-showcase-img" />
+              <div class="couple-vignette-overlay"></div>
+
+              <!-- Görsel henüz klasörde yoksa veya bulunamazsa görünen yedek alan -->
+              <div id="couple-photo-fallback" class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-[#fbf8f2]/95">
+                <svg class="w-16 h-16 text-[#9e1b1b]/65 mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="22" cy="22" r="7"/>
+                  <path d="M12 48c0-7 4.5-12 10-12s10 5 10 12"/>
+                  <circle cx="42" cy="22" r="7"/>
+                  <path d="M32 48c0-7 4.5-12 10-12s10 5 10 12"/>
+                  <path d="M32 13c1.5-2.5 5-2.5 6.5 0 1.5 2.5-1.5 5.5-6.5 9-5-3.5-8-6.5-6.5-9 1.5-2.5 5-2.5 6.5 0z" fill="#9e1b1b" stroke="none"/>
+                </svg>
+                <p class="font-crayon text-lg text-[#9e1b1b] leading-tight">Gelin &amp; Damat Görseli</p>
+                <p class="text-[11px] text-[#7a5252] mt-1">
+                  <code class="bg-[#9e1b1b]/10 px-1.5 py-0.5 rounded text-[#9e1b1b]">davetiye.jpg</code> dosyasını aynı klasöre koyun.
+                </p>
+              </div>
+            </div>
+
+            <p class="font-serif-elegant italic text-xl sm:text-2xl text-[#6e1414] mt-2.5">
+              Mutluluğumuza İlk Adım
+            </p>
+            <p class="text-xs text-[#7a5252] mt-0.5">
+              Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarih ve Saat Bloğu (Davetiyedeki Birebir Düzen) -->
+        <div class="mt-3 w-full">
+          <div class="flex items-center justify-center gap-3 sm:gap-4">
+            <svg class="w-5 h-5 text-[#9e1b1b] heart-float-2" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path d="M16 27C16 27 4 19.5 4 11.5C4 7.8 6.9 5 10.5 5C12.7 5 14.7 6.1 16 7.8C17.3 6.1 19.3 5 21.5 5C25.1 5 28 7.8 28 11.5C28 19.5 16 27 16 27Z"/>
+            </svg>
+
+            <span class="font-crayon text-3xl sm:text-4xl font-bold text-[#9e1b1b] tracking-wider">
+              17.04.2027
+            </span>
+
+            <svg class="w-5 h-5 text-[#9e1b1b] heart-float-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path d="M16 27C16 27 4 19.5 4 11.5C4 7.8 6.9 5 10.5 5C12.7 5 14.7 6.1 16 7.8C17.3 6.1 19.3 5 21.5 5C25.1 5 28 7.8 28 11.5C28 19.5 16 27 16 27Z"/>
+            </svg>
+          </div>
+
+          <!-- Saat ve İnce Kırmızı Ayırıcı Çizgi -->
+          <div class="flex items-center justify-center gap-3 mt-1">
+            <span class="h-[1.5px] w-14 sm:w-20 bg-gradient-to-r from-transparent to-[#9e1b1b]/70 rounded-full"></span>
+            <span class="font-crayon text-xl sm:text-2xl font-bold text-[#9e1b1b]">15:00</span>
+            <span class="h-[1.5px] w-14 sm:w-20 bg-gradient-to-l from-transparent to-[#9e1b1b]/70 rounded-full"></span>
+          </div>
+        </div>
+
+        <!-- Mekan ve Adres Bilgisi (Güncel Başakşehir Nikah Sarayı) -->
+        <div class="mt-3 space-y-1">
+          <h2 class="font-crayon text-xl sm:text-2xl font-bold text-[#9e1b1b] tracking-wide">
+            Başakşehir Nikah Sarayı
+          </h2>
+          <p class="font-crayon text-base sm:text-lg text-[#9e1b1b]/95 leading-snug max-w-sm mx-auto">
+            Başakşehir Mah. Hürriyet Bulvarı No: 163 Başakşehir/İstanbul
+          </p>
+        </div>
+
+        <!-- Canlı Geri Sayım Sayacı -->
+        <div class="w-full mt-5 pt-4 border-t border-[#9e1b1b]/15">
+          <p class="text-[11px] uppercase tracking-widest text-[#7a4949] font-semibold mb-2.5">
+            Büyük Güne Kalan Süre
+          </p>
+          <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto" id="countdown-grid">
+            <div class="countdown-box py-2 px-1">
+              <span id="cd-days" class="font-crayon text-2xl sm:text-3xl font-bold text-[#9e1b1b] block leading-none">--</span>
+              <span class="text-[11px] text-[#6b4444] font-medium mt-1 block">Gün</span>
+            </div>
+            <div class="countdown-box py-2 px-1">
+              <span id="cd-hours" class="font-crayon text-2xl sm:text-3xl font-bold text-[#9e1b1b] block leading-none">--</span>
+              <span class="text-[11px] text-[#6b4444] font-medium mt-1 block">Saat</span>
+            </div>
+            <div class="countdown-box py-2 px-1">
+              <span id="cd-minutes" class="font-crayon text-2xl sm:text-3xl font-bold text-[#9e1b1b] block leading-none">--</span>
+              <span class="text-[11px] text-[#6b4444] font-medium mt-1 block">Dakika</span>
+            </div>
+            <div class="countdown-box py-2 px-1">
+              <span id="cd-seconds" class="font-crayon text-2xl sm:text-3xl font-bold text-[#9e1b1b] block leading-none">--</span>
+              <span class="text-[11px] text-[#6b4444] font-medium mt-1 block">Saniye</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Etkileşim Butonları: Yol Tarifi & Takvime Ekle -->
+        <div class="w-full mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=Ba%C5%9Fak%C5%9Fehir+Nikah+Saray%C4%B1+Ba%C5%9Fak%C5%9Fehir+Mah.+H%C3%BCrriyet+Bulvar%C4%B1+No:+163+Ba%C5%9Fak%C5%9Fehir%2F%C4%B0stanbul"
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-[#9e1b1b] text-[#fbf8f1] text-sm font-medium shadow-sm hover:bg-[#781111] active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Yol Tarifi Al</span>
+          </a>
+
+          <button id="add-calendar-btn" type="button"
+            class="w-full py-3 px-4 rounded-xl bg-[#fbf8f1] text-[#9e1b1b] border-2 border-[#9e1b1b]/30 text-sm font-medium hover:bg-[#9e1b1b]/10 active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Takvime Ekle</span>
+          </button>
+        </div>
+
+        <!-- WhatsApp ile Paylaş Butonu -->
+        <div class="w-full mt-2.5">
+          <button id="whatsapp-share-btn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#25D366]/12 text-[#15803d] border border-[#25D366]/40 text-xs sm:text-sm font-medium hover:bg-[#25D366]/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.086 4.92 9.926 9.926 0 0 0 12.031 2zm5.816 14.197c-.246.693-1.434 1.326-1.984 1.408-.508.076-1.15.109-1.855-.115-.428-.136-.977-.318-1.68-.621-2.955-1.275-4.885-4.248-5.033-4.445-.148-.197-1.203-1.601-1.203-3.054 0-1.453.762-2.168 1.031-2.463.27-.295.588-.369.785-.369.197 0 .393.002.564.01.181.009.424-.069.664.506.246.59.836 2.041.91 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.384-.443.517-.148.148-.301.308-.13.603.172.295.764 1.26 1.641 2.041 1.127 1.004 2.078 1.315 2.373 1.463.295.148.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.664-.148.27.098 1.721.812 2.016.959.295.148.492.221.565.344.074.123.074.713-.172 1.406z"/>
+            </svg>
+            <span>WhatsApp'tan Davetiye Linkini Gönder</span>
+          </button>
+        </div>
+
+        <!-- Bildirim Mesajı (Takvim veya Paylaşım geri bildirimi için) -->
+        <p id="toast-msg" class="text-xs text-[#9e1b1b] font-medium mt-2.5 h-4 opacity-0 transition-opacity duration-300"></p>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Eleman Referansları
+      const envelopeStage = document.getElementById('envelope-stage');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const openBtnText = document.getElementById('open-btn-text');
+      const invitationContainer = document.getElementById('invitation-container');
+      const topControls = document.getElementById('top-controls');
+      const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
+      const addCalendarBtn = document.getElementById('add-calendar-btn');
+      const whatsappShareBtn = document.getElementById('whatsapp-share-btn');
+      const toastMsg = document.getElementById('toast-msg');
+      const couplePhotoImg = document.getElementById('couple-photo-img');
+      const couplePhotoFallback = document.getElementById('couple-photo-fallback');
+      const bgMusicPlayer = document.getElementById('bg-music-player');
+
+      let isOpened = false;
+      let isSoundEnabled = false;
+      let hasCustomMedia = true;
+
+      // Fotoğraf Yükleme Kontrolü
+      if (couplePhotoImg) {
+        couplePhotoImg.addEventListener('error', () => {
+          couplePhotoImg.classList.add('hidden');
+          couplePhotoFallback.classList.remove('hidden');
+          couplePhotoFallback.classList.add('flex');
+        });
+
+        couplePhotoImg.addEventListener('load', () => {
+          couplePhotoImg.classList.remove('hidden');
+          couplePhotoFallback.classList.add('hidden');
+          couplePhotoFallback.classList.remove('flex');
+        });
+      }
+
+      // Ses İkonlarını Güncelle
+      function updateSoundIcons() {
+        if (!soundIconOn || !soundIconOff) return;
+        if (isSoundEnabled) {
+          soundIconOn.classList.remove('hidden');
+          soundIconOff.classList.add('hidden');
+        } else {
+          soundIconOn.classList.add('hidden');
+          soundIconOff.classList.remove('hidden');
+        }
+      }
+
+      // Müziği Başlat
+      function startMusic() {
+        isSoundEnabled = true;
+        updateSoundIcons();
+
+        if (bgMusicPlayer && hasCustomMedia) {
+          bgMusicPlayer.volume = 0.8;
+          const playPromise = bgMusicPlayer.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              isSoundEnabled = false;
+              updateSoundIcons();
+            });
+          }
+        } else {
+          isSoundEnabled = false;
+          updateSoundIcons();
+        }
+      }
+
+      // Müziği Durdur
+      function stopMusic() {
+        isSoundEnabled = false;
+        updateSoundIcons();
+        if (bgMusicPlayer) {
+          bgMusicPlayer.pause();
+        }
+      }
+
+      if (bgMusicPlayer) {
+        bgMusicPlayer.addEventListener('error', () => {
+          hasCustomMedia = false;
+        });
+
+        bgMusicPlayer.addEventListener('loadeddata', () => {
+          hasCustomMedia = true;
+        });
+      }
+
+      // Ses Aç/Kapat Butonu
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', () => {
+          if (isSoundEnabled) {
+            stopMusic();
+          } else {
+            startMusic();
+          }
+        });
+      }
+
+      // Ekranda Uçuşan Kalp Parçacıkları Oluştur
+      function spawnHeartParticles(count = 16) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'floating-particle';
+            el.style.left = (Math.random() * 90 + 5) + 'vw';
+            el.style.bottom = '-24px';
+            const duration = (Math.random() * 2.5 + 3.5).toFixed(2);
+            el.style.animationDuration = duration + 's';
+            const size = Math.floor(Math.random() * 14) + 14;
+            el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="#9e1b1b" opacity="0.65"><path d="M16 27C16 27 4 19.5 4 11.5C4 7.8 6.9 5 10.5 5C12.7 5 14.7 6.1 16 7.8C17.3 6.1 19.3 5 21.5 5C25.1 5 28 7.8 28 11.5C28 19.5 16 27 16 27Z"/></svg>`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), parseFloat(duration) * 1000 + 200);
+          }, i * 110);
+        }
+      }
+
+      // Zarfı Açma Animasyonu
+      function openInvitation() {
+        if (isOpened) return;
+        isOpened = true;
+
+        startMusic();
+        envelopeTrigger.classList.add('open');
+        spawnHeartParticles(18);
+
+        setTimeout(() => {
+          envelopeStage.classList.add('hidden-stage');
+          invitationContainer.classList.add('revealed');
+          topControls.classList.remove('opacity-0', 'pointer-events-none');
+        }, 750);
+      }
+
+      // Zarfı Tekrar Kapatma / Başa Alma
+      function replayEnvelope() {
+        isOpened = false;
+        invitationContainer.classList.remove('revealed');
+        topControls.classList.add('opacity-0', 'pointer-events-none');
+        envelopeStage.classList.remove('hidden-stage');
+        setTimeout(() => {
+          envelopeTrigger.classList.remove('open');
+        }, 150);
+      }
+
+      if (envelopeTrigger) {
+        envelopeTrigger.addEventListener('click', openInvitation);
+        envelopeTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openInvitation();
+          }
+        });
+      }
+
+      if (openBtnText) {
+        openBtnText.addEventListener('click', openInvitation);
+      }
+
+      if (replayEnvelopeBtn) {
+        replayEnvelopeBtn.addEventListener('click', replayEnvelope);
+      }
+
+      // Canlı Geri Sayım Sayacı (17 Nisan 2027, 15:00)
+      const targetDate = new Date('2027-04-17T15:00:00+03:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          if (cdDays) cdDays.textContent = '00';
+          if (cdHours) cdHours.textContent = '00';
+          if (cdMinutes) cdMinutes.textContent = '00';
+          if (cdSeconds) cdSeconds.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+        if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Bildirim Mesajı Göster
+      function showToast(text) {
+        if (!toastMsg) return;
+        toastMsg.textContent = text;
+        toastMsg.classList.remove('opacity-0');
+        setTimeout(() => {
+          toastMsg.classList.add('opacity-0');
+        }, 3200);
+      }
+
+      // Takvime Ekle (.ics Dosyası İndir)
+      if (addCalendarBtn) {
+        addCalendarBtn.addEventListener('click', () => {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Save the Date//TR',
+            'BEGIN:VEVENT',
+            'DTSTART:20270417T120000Z',
+            'DTEND:20270417T140000Z',
+            'SUMMARY:Save the Date - Nikah Töreni',
+            'DESCRIPTION:Mutluluğumuza ilk adımı atarken sizleri de aramızda görmekten mutluluk duyarız.',
+            'LOCATION:Başakşehir Nikah Sarayı, Başakşehir Mah. Hürriyet Bulvarı No: 163 Başakşehir/İstanbul',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'save-the-date-17-04-2027.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showToast('Takvim dosyası indirildi!');
+        });
+      }
+
+      // WhatsApp Paylaşımı
+      if (whatsappShareBtn) {
+        whatsappShareBtn.addEventListener('click', () => {
+          const pageUrl = window.location.href.startsWith('http')
+            ? window.location.href
+            : 'https://ramciki44-cyber.github.io/davetiye/';
+          const shareText = `Save the Date! 💍\n17 Nisan 2027 • Saat 15:00\nBaşakşehir Nikah Sarayı\n\nDavetiyemizi açmak için dokunun:\n${pageUrl}`;
+          const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
